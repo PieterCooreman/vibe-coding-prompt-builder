@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Builder</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1 class="logo">Prompt Builder</h1>
+      <div class="header-actions">
+        <div class="lang-switcher" id="langSwitcher"></div>
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Step indicator -->
+    <div class="step-indicator" id="stepIndicator"></div>
+
+    <!-- Wizard steps -->
+    <div class="wizard">
+      <!-- Step 1: Choose task -->
+      <section class="step active" id="step1">
+        <h2 data-i18n="step1_title">What do you want to do?</h2>
+        <p class="step-subtitle" data-i18n="step1_subtitle">Choose a category to get started.</p>
+        <div class="category-grid" id="categoryGrid"></div>
+      </section>
+
+      <!-- Step 2: Project context -->
+      <section class="step" id="step2">
+        <h2 data-i18n="step2_title">Project Context</h2>
+        <p class="step-subtitle" data-i18n="step2_subtitle">Tell us about your project.</p>
+        <div class="form-group">
+          <label for="techStack" data-i18n="step2_tech">Tech stack</label>
+          <input type="text" id="techStack" data-placeholder-i18n="step2_tech_placeholder" placeholder="e.g. React, TypeScript, Tailwind CSS">
+          <span class="example-hint" data-i18n="step2_tech_example">Example: React, TypeScript, Node.js, PostgreSQL</span>
+        </div>
+        <div class="tech-chips" id="techChips"></div>
+        <div class="form-group">
+          <label for="projectDesc" data-i18n="step2_desc">Project description (optional)</label>
+          <textarea id="projectDesc" rows="3" data-placeholder-i18n="step2_desc_placeholder" placeholder="Brief description of your project..."></textarea>
+        </div>
+      </section>
+
+      <!-- Step 3: What needs to happen? -->
+      <section class="step" id="step3">
+        <h2 data-i18n="step3_title">What needs to happen?</h2>
+        <p class="step-subtitle" data-i18n="step3_subtitle">Describe your task as specifically as possible.</p>
+        <div class="form-group">
+          <label for="taskDescription" data-i18n="step3_label">Description</label>
+          <textarea id="taskDescription" rows="6" data-placeholder-i18n="step3_placeholder" placeholder="Describe what you want done..."></textarea>
+        </div>
+        <div class="examples-section">
+          <p class="examples-label" data-i18n="step3_examples_label">Or choose an example:</p>
+          <div class="example-chips" id="exampleChips"></div>
+        </div>
+      </section>
+
+      <!-- Step 4: Rules & constraints -->
+      <section class="step" id="step4">
+        <h2 data-i18n="step4_title">Rules & constraints</h2>
+        <p class="step-subtitle" data-i18n="step4_subtitle">Give the AI instructions to follow.</p>
+        <div class="checkbox-group" id="checkboxGroup"></div>
+        <div class="form-group">
+          <label for="customRules" data-i18n="step4_custom">Other rules (optional)</label>
+          <textarea id="customRules" rows="3" data-placeholder-i18n="step4_custom_placeholder" placeholder="e.g. Don't use antipatterns..."></textarea>
+        </div>
+      </section>
+
+      <!-- Step 5: AI type + Generate -->
+      <section class="step" id="step5">
+        <h2 data-i18n="step5_title">Choose AI type</h2>
+        <p class="step-subtitle" data-i18n="step5_subtitle">Select which AI you're using.</p>
+        <div class="ai-toggle-container">
+          <div class="ai-option" id="aiOptionFree">
+            <div class="ai-option-header">
+              <span class="ai-badge free" data-i18n="step5_free_badge">Free</span>
+              <h3 data-i18n="step5_free_title">Free AI</h3>
+            </div>
+            <p data-i18n="step5_free_desc">ChatGPT, Gemini, Claude Free</p>
+            <ul>
+              <li data-i18n="step5_free_li1">Short, direct prompts</li>
+              <li data-i18n="step5_free_li2">Focus on the core task</li>
+              <li data-i18n="step5_free_li3">Less context needed</li>
+            </ul>
+          </div>
+          <div class="ai-option" id="aiOptionPaid">
+            <div class="ai-option-header">
+              <span class="ai-badge paid" data-i18n="step5_paid_badge">Paid</span>
+              <h3 data-i18n="step5_paid_title">Paid AI</h3>
+            </div>
+            <p data-i18n="step5_paid_desc">Claude Pro, GPT-4, etc.</p>
+            <ul>
+              <li data-i18n="step5_paid_li1">Extended prompts with context</li>
+              <li data-i18n="step5_paid_li2">More detail on architecture</li>
+              <li data-i18n="step5_paid_li3">Better results for complex tasks</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ai-toggle">
+          <span data-i18n="step5_toggle_free">Free</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="aiTypeToggle">
+            <span class="toggle-slider"></span>
+          </label>
+          <span data-i18n="step5_toggle_paid">Paid</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Navigation buttons -->
+    <div class="wizard-nav" id="wizardNav">
+      <button class="btn btn-secondary" id="btnPrev" data-i18n="btn_prev">Back</button>
+      <button class="btn btn-primary" id="btnNext" data-i18n="btn_next">Next</button>
+    </div>
+
+    <!-- Result screen -->
+    <div class="result-screen hidden" id="resultScreen">
+      <h2 data-i18n="result_title">Your prompt is ready!</h2>
+      <div class="prompt-output" id="promptOutput"></div>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="btnCopy" data-i18n="btn_copy">Copy to clipboard</button>
+        <button class="btn btn-secondary" id="btnDownload" data-i18n="btn_download">Download as .txt</button>
+        <button class="btn btn-secondary" id="btnSave" data-i18n="btn_save">Save</button>
+        <button class="btn btn-secondary" id="btnNew" data-i18n="btn_new">New prompt</button>
+      </div>
+    </div>
+
+    <!-- Saved prompts -->
+    <div class="saved-section" id="savedSection">
+      <h3 data-i18n="saved_title">Saved prompts</h3>
+      <div class="saved-list" id="savedList"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p data-i18n="footer_text">Prompt Builder — Create structured AI prompts in a few steps.</p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/prompt-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
